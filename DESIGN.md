@@ -82,6 +82,8 @@ Movimento reduzido: nada entra animado, o arco já aparece desenhado, os stories
 ## Componentes
 
 - **Monograma** (`Monograma` em `src/App.tsx`): SVG com o arco, o ponto e o J e o G em Gilda Display, sobrepostos como no logo dela. Quando ela mandar o vetor original, troque o SVG.
+- **Cartão de serviço**: título e frase juntos; "o que inclui" num bloco de fundo levemente diferente, itens separados por linha fina; a ação por último. O número do serviço fica num selo no canto da foto, nunca como rótulo acima do título.
+- **Chamada flutuante** (celular): curta e centralizada, aparece depois da abertura e some no contato.
 - **Pilha de serviços** (`Servicos`): técnica do "Stacking Cards" do 21st.dev (fancycomponents) feita em CSS de rolagem (`view-timeline: --pilha`), sem Motion. O cartão preso precisa caber na tela: em tela baixa a foto achata e abaixo de 620 px de altura vira lista.
 - **Abas de casos** (`Resultados`): como o "Animated Tabs" do 21st.dev, com `role="tablist"` e setas do teclado.
 - **Comparador** (`Comparador`): `<input type="range">` invisível por cima das fotos, então funciona com dedo, mouse e setas do teclado.
