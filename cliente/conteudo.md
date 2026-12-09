@@ -24,8 +24,8 @@ Tudo do site vem daqui. Lido sem login: só os 12 primeiros posts da grade abrem
 | --- | --- | --- | --- |
 | DZVR7awFDFE | 08/06/2026 | 7 slides: "Por trás do jaleco, existe uma história" (ensino médio, curso de Auxiliar em Saúde Bucal, Pizza Hut, auxiliar no meio do curso, 2022, 2026) | Seção "Por trás do jaleco"; só as fotos em que ela aparece sozinha |
 | DeRfZ2UkZEF | 09/10/2026 | 5 slides "Por trás do clareamento": profilaxia, barreira gengival, protocolo individual, resultado. Legenda: "realizamos o clareamento dental de consultório" | Etapas do clareamento (os slides dela, com o texto dela) |
-| DgStorIIIC9 | 28/11/2026 | Antes e depois: tom inicial e tom final. Legenda: limpeza, remoção dos resíduos de cola dos bráquetes e clareamento em consultório | Comparador "um pouco mais de luz" |
-| DfAdZMGA1oc | 27/10/2026 | Antes e depois de perfil: prótese adesiva provisória para agenesia do canino, até o implante | Tratamento prótese adesiva |
+| DgStorIIIC9 | 28/11/2026 | Antes e depois: tom inicial e tom final. Legenda: limpeza, remoção dos resíduos de cola dos bráquetes e clareamento em consultório | Caso "Clareamento" nos Resultados (comparador) |
+| DfAdZMGA1oc | 27/10/2026 | Antes e depois de perfil: prótese adesiva provisória para agenesia do canino, até o implante | Cartão da prótese e caso "Prótese adesiva" (versão de 1088 px em `cliente/fotos/instagram-hd`) |
 | DfmY2WCoJe4 | 11/11/2026 | "Coisas que eu acho chique sendo dentista" (5 frases) | Seção "Coisas que eu acho chique" |
 | DgYT4BPD5JU | 30/11/2026 | Recebidos da Colgate; kits de higiene personalizados | Texto do kit da limpeza |
 | DfZ7yIsRfX7 | 06/11/2026 | Reel: kit de saúde bucal para quem faz a limpeza com ela | Texto do kit da limpeza |

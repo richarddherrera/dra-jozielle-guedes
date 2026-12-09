@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/albert-sans": "^5.3.1",
+    "@fontsource-variable/jost": "^5.3.1",
     "@fontsource/gilda-display": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
