@@ -277,43 +277,23 @@ function Comparador() {
   )
 }
 
-function Stories() {
-  const [i, setI] = useState(0)
-  const [pausado, setPausado] = useState(false)
-  const [ref, visivel] = useNaTela<HTMLDivElement>('0px', 0.5)
-  const n = ETAPAS_CLAREAMENTO.length
-  const ir = (d: number) => setI((v) => (v + d + n) % n)
+// o passo a passo do clareamento: cartões pequenos ligados por uma linha que se desenha quando a aba abre
+function PassoAPasso() {
   return (
-    <div>
-      <div
-        ref={ref}
-        className={`stories ${pausado ? 'pausado' : ''} ${visivel ? '' : 'fora'}`}
-        onPointerDown={() => setPausado(true)}
-        onPointerUp={() => setPausado(false)}
-        onPointerLeave={() => setPausado(false)}
-        onContextMenu={(e) => e.preventDefault()}
-        aria-roledescription="carrossel"
-        aria-label="Por trás do clareamento, em cinco etapas"
-      >
-        <div className="barras" aria-hidden="true">
-          {ETAPAS_CLAREAMENTO.map(([id], k) => (
-            <span key={id} className={k < i ? 'visto' : k === i ? 'agora' : ''}>
-              <i key={k === i ? `a${i}` : id} onAnimationEnd={k === i ? () => ir(1) : undefined} />
-            </span>
-          ))}
-        </div>
-        {ETAPAS_CLAREAMENTO.map(([id, alt], k) => (
-          <img
-            key={id} className={k === i ? 'atual' : ''} aria-hidden={k !== i}
-            src={foto(`${id}-540`)} srcSet={`${foto(`${id}-540`)} 540w, ${foto(`${id}-1080`)} 1080w`} sizes="(max-width: 440px) 92vw, 25rem"
-            width={540} height={675} alt={alt} loading="lazy" decoding="async"
-          />
-        ))}
-        <button type="button" className="lado ant" aria-label="Etapa anterior" onClick={() => ir(-1)} />
-        <button type="button" className="lado prox" aria-label={`Próxima etapa (${i + 1} de ${n})`} onClick={() => ir(1)} />
-      </div>
-      <p className="so-leitor" aria-live="polite">Etapa {i + 1} de {n}</p>
-    </div>
+    <ol className="etapas">
+      {ETAPAS_CLAREAMENTO.map((e, k) => (
+        <li key={e.id} style={{ '--k': k } as CSSProperties}>
+          <span className="etapa-no" aria-hidden="true"><Estrela /></span>
+          <article className="etapa-cartao">
+            <img src={foto(`${e.id}-540`)} width={540} height={675} alt={e.alt} loading="lazy" decoding="async" />
+            <div>
+              <h4>{e.nome}</h4>
+              <p>{e.texto}</p>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ol>
   )
 }
 
@@ -351,9 +331,9 @@ const CASOS = [
   {
     aba: 'Passo a passo',
     titulo: 'Por trás do clareamento',
-    passos: ['Profilaxia bem feita', 'Barreira gengival', 'Protocolo individual', 'Resultado'],
-    midia: <Stories />,
-    dica: 'Toque para avançar. Segure para pausar.',
+    passos: [] as string[],
+    midia: <PassoAPasso />,
+    dica: 'Cada etapa é planejada para dar segurança, conforto e um resultado natural.',
   },
 ]
 
@@ -431,9 +411,11 @@ function Resultados() {
           <div className="painel-midia">{caso.midia}</div>
           <div className="painel-texto">
             <h3>{caso.titulo}</h3>
-            <ol className="passos">
-              {caso.passos.map((p, k) => <li key={p} style={{ '--k': k } as CSSProperties}>{p}</li>)}
-            </ol>
+            {caso.passos.length > 0 && (
+              <ol className="passos">
+                {caso.passos.map((p, k) => <li key={p} style={{ '--k': k } as CSSProperties}>{p}</li>)}
+              </ol>
+            )}
             {caso.dica && <p className="dica">{caso.dica}</p>}
           </div>
         </div>
@@ -451,6 +433,9 @@ function Chique() {
   const [saindo, setSaindo] = useState<0 | 1 | -1>(0)
   const [chegou, setChegou] = useState<{ carta: number; como: 'volta' | 'chega' } | null>(null)
   const inicio = useRef<number | null>(null)
+  const [ref, visivel] = useNaTela<HTMLDivElement>('0px', 0.4)
+  const [parado, setParado] = useState(false) // dedo ou mouse em cima: não passa sozinho
+  const [toque, setToque] = useState(0) // cada gesto reinicia a contagem
 
   const proxima = (lado: 1 | -1) => {
     if (saindo) return
@@ -470,6 +455,15 @@ function Chique() {
     setOrdem((o) => [o[n - 1], ...o.slice(0, -1)])
     if (!reduzido()) { setChegou({ carta: ultima, como: 'chega' }); setTimeout(() => setChegou(null), 700) }
   }
+  // passa sozinho a cada 3,2 s enquanto está na tela
+  const avancar = useRef(proxima)
+  avancar.current = proxima
+  useEffect(() => {
+    if (!visivel || parado || reduzido()) return
+    const id = setInterval(() => avancar.current(1), 3200)
+    return () => clearInterval(id)
+  }, [visivel, parado, toque])
+  const gesto = (f: () => void) => () => { setToque((t) => t + 1); f() }
 
   return (
     <section className="secao chique" aria-labelledby="titulo-chique">
@@ -483,7 +477,7 @@ function Chique() {
           </svg>
           <Titulo id="titulo-chique" texto="Coisas que eu acho chique sendo dentista." />
         </div>
-        <div>
+        <div ref={ref} onPointerEnter={() => setParado(true)} onPointerLeave={() => setParado(false)} onFocus={(e) => e.target.matches(':focus-visible') && setParado(true)} onBlur={() => setParado(false)}>
           <div
             className="baralho"
             onPointerDown={(e) => { if (saindo) return; inicio.current = e.clientX; setArrastando(true); e.currentTarget.setPointerCapture(e.pointerId) }}
@@ -491,6 +485,7 @@ function Chique() {
             onPointerUp={() => {
               if (inicio.current === null) return
               inicio.current = null; setArrastando(false)
+              setToque((t) => t + 1)
               if (Math.abs(dx) > 70) proxima(dx > 0 ? 1 : -1)
               else setDx(0)
             }}
@@ -526,9 +521,11 @@ function Chique() {
             })}
           </div>
           <div className="baralho-controle">
-            <button type="button" onClick={anterior} aria-label="Anterior"><Seta esq /></button>
-            <output aria-live="polite">{ordem[0] + 1} / {n}</output>
-            <button type="button" onClick={() => proxima(1)} aria-label="Próxima"><Seta /></button>
+            <button type="button" onClick={gesto(anterior)} aria-label="Anterior"><Seta esq /></button>
+            <span className="pontos" aria-hidden="true">
+              {CHIQUE.map((c, k) => <i key={c.frase} className={ordem[0] === k ? 'agora' : ''} />)}
+            </span>
+            <button type="button" onClick={gesto(() => proxima(1))} aria-label="Próxima"><Seta /></button>
           </div>
         </div>
       </div>

@@ -360,20 +360,23 @@ strong { font-weight: 550; }
 .lado-a-lado .final-dir { opacity: 0; transition: opacity 400ms 1.1s; }
 .lado-a-lado.visto .final-dir { opacity: 1; }
 
-/* stories do clareamento: barras que enchem, toque para avançar, segure para pausar */
-.stories { position: relative; width: min(100%, 25rem); margin-inline: auto; aspect-ratio: 4 / 5; border-radius: var(--raio-foto); overflow: hidden; background: var(--noite); }
-.stories img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 320ms; }
-.stories img.atual { opacity: 1; }
-.barras { position: absolute; z-index: 2; inset: 0.6rem 0.6rem auto; display: flex; gap: 4px; }
-.barras span { flex: 1; height: 3px; border-radius: 2px; background: oklch(1 0 0 / 0.35); overflow: hidden; }
-.barras i { display: block; height: 100%; background: #fff; transform-origin: left; transform: scaleX(0); }
-.barras .visto i { transform: scaleX(1); }
-.barras .agora i { animation: encher 4.5s linear forwards; }
-.stories.pausado .barras .agora i, .stories.fora .barras .agora i { animation-play-state: paused; }
-@keyframes encher { to { transform: scaleX(1); } }
-.stories .lado { position: absolute; z-index: 1; top: 0; bottom: 0; width: 35%; border: 0; background: transparent; cursor: pointer; padding: 0; }
-.stories .lado.ant { left: 0; }
-.stories .lado.prox { right: 0; width: 65%; }
+/* passo a passo do clareamento: cartões pequenos numa linha que se desenha (de cima para baixo) */
+.etapas { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; position: relative; width: min(100%, 30rem); margin-inline: auto; }
+.etapas::before {
+  content: ''; position: absolute; left: calc(0.75rem - 0.5px); top: 1.5rem; bottom: 1.5rem; width: 1px;
+  background: oklch(0.83 0.06 80 / 0.45); transform-origin: top; animation: linha 900ms var(--ease-saida) 120ms both;
+}
+@keyframes linha { from { transform: scaleY(0); } }
+.etapas li { display: grid; grid-template-columns: 1.5rem 1fr; gap: 0.85rem; align-items: center; animation: subir 450ms var(--ease-saida) both; animation-delay: calc(200ms + var(--k) * 140ms); }
+.etapa-no { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--cacau); position: relative; }
+.etapa-no svg { width: 0.85rem; height: 0.85rem; fill: var(--champanhe); }
+.etapa-cartao {
+  display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.9rem; align-items: center; padding: 0.55rem 0.9rem 0.55rem 0.55rem;
+  border-radius: 14px; background: oklch(0.29 0.018 45); border: 1px solid oklch(0.4 0.02 45 / 0.7);
+}
+.etapa-cartao img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 9px; }
+.etapa-cartao h4 { font: 500 1.02rem/1.2 var(--sans); color: var(--porcelana); margin: 0 0 0.2rem; }
+.etapa-cartao p { font-size: 0.9rem; line-height: 1.4; color: var(--texto-apoio); margin: 0; }
 
 /* estrelas de quatro pontas dos posts dela, piscando devagar no fundo escuro */
 .ceu { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
@@ -416,11 +419,17 @@ strong { font-weight: 550; }
 .carta-texto { display: grid; place-content: center; gap: 0.75rem; padding: 1.75rem; text-align: center; position: relative; }
 .carta-texto p { font: 400 clamp(1.6rem, 1.3rem + 1.4vw, 2.1rem)/1.15 var(--serifa); text-wrap: balance; }
 .carta-texto small { font-size: var(--text-apoio); color: var(--apoio-escuro); }
-.baralho-controle { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.75rem; }
-.baralho-controle button { min-width: 48px; min-height: 48px; border-radius: var(--raio); border: 1px solid oklch(0.75 0.03 50); background: oklch(1 0 0 / 0.5); cursor: pointer; display: grid; place-items: center; transition: background var(--dur-hover), border-color var(--dur-hover); }
-.baralho-controle button:hover { background: oklch(1 0 0 / 0.9); border-color: var(--vinho); }
-.baralho-controle svg { width: 1.25rem; height: 1.25rem; }
-.baralho-controle output { font: 500 var(--text-apoio)/1 var(--sans); min-width: 3.5rem; text-align: center; font-variant-numeric: tabular-nums; color: var(--apoio); }
+.baralho-controle { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-top: 1.5rem; }
+.baralho-controle button {
+  width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--cacau); opacity: 0.55; cursor: pointer;
+  display: grid; place-items: center; transition: opacity var(--dur-hover), background var(--dur-hover);
+}
+.baralho-controle button:hover { opacity: 1; background: oklch(1 0 0 / 0.6); }
+.baralho-controle svg { width: 1.1rem; height: 1.1rem; }
+/* pontos no lugar do contador: o atual se alonga */
+.pontos { display: flex; gap: 6px; align-items: center; }
+.pontos i { width: 6px; height: 6px; border-radius: 3px; background: oklch(0.235 0.017 45 / 0.22); transition: width 400ms var(--ease-saida), background 400ms; }
+.pontos i.agora { width: 20px; background: var(--vinho); }
 @media (min-width: 56rem) { .chique .caixa { grid-template-columns: 1fr 1fr; } }
 
 /* ===== história: um caminho curvo que se desenha conforme a rolagem; o jaleco fecha ===== */

@@ -64,12 +64,12 @@ export const SERVICOS: { id: string; nome: string; frase: string; inclui: string
 ]
 
 // "Por trás do clareamento" (post DeRfZ2UkZEF): os slides dela, na ordem dela
+// as etapas do post "Por trás do clareamento", com as palavras dos slides dela
 export const ETAPAS_CLAREAMENTO = [
-  ['clareamento-1', 'Por trás do clareamento: paciente sorrindo depois das sessões'],
-  ['clareamento-2', 'Profilaxia: a limpeza que vem antes do clareamento'],
-  ['clareamento-3', 'Barreira gengival: conforto e proteção da gengiva'],
-  ['clareamento-4', 'Moldeira e materiais: cada sorriso pede um protocolo individual'],
-  ['clareamento-5', 'O resultado: uma nova forma de sorrir com confiança'],
+  { id: 'clareamento-2', nome: 'Profilaxia', texto: 'A limpeza bem feita que vem antes de clarear.', alt: 'Contra-ângulo com a escova de profilaxia' },
+  { id: 'clareamento-3', nome: 'Barreira gengival', texto: 'Conforto e proteção para a gengiva.', alt: 'Barreira gengival aplicada antes do gel' },
+  { id: 'clareamento-4', nome: 'Protocolo individual', texto: 'Moldeira e materiais escolhidos para cada sorriso.', alt: 'Moldeira e materiais do clareamento' },
+  { id: 'clareamento-5', nome: 'Resultado', texto: 'Uma nova forma de sorrir com confiança.', alt: 'Sorriso da paciente depois do clareamento' },
 ] as const
 
 // "Por trás do jaleco" (post DZVR7awFDFE): os capítulos como ela contou; o jaleco fecha a história

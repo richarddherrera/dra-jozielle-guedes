@@ -71,7 +71,7 @@ Tokens: `--dur-toque: 100ms`, `--dur-hover: 180ms`, `--dur-entrada: 500ms`, `--d
 | O véu sai da metade "Depois" da prótese | Resultados | Ler o antes primeiro, depois a mudança | Antecipação |
 | Título, frase e botão sobem 14 px, 80 ms entre eles | Abertura | Ler em meio segundo | Tempo; entrada e saída suaves |
 | A luz passeia uma vez pelo sorriso e para; depois a pessoa arrasta | Antes e depois | Mostrar que dá para arrastar sem escrever instrução | Antecipação |
-| Barras que enchem em 4,5 s, toque avança, segurar pausa | Stories do clareamento | O formato que o público do Instagram já conhece | Tempo |
+| A linha se desenha de cima para baixo e os cartões entram um a um, 140 ms entre eles | Passo a passo do clareamento | Ler as etapas na ordem, ligadas | Continuidade; tempo |
 | Estrelas de quatro pontas piscam devagar | Fundo das seções escuras | Elemento dos posts dela, nunca linha solta | Ação secundária |
 | Caminho curvo se revela com a rolagem; a estrela de cada capítulo acende ao entrar | História | Contar a trajetória na ordem | Continuidade; arcos |
 | Carta segue o dedo e gira levemente; passa de 70 px e voa opaca para o lado do gesto; reaparece no fundo do monte só com um fade | Coisas que eu acho chique | Passar como num app, sem uma carta transparecer na outra | Arcos; continuidade |
@@ -87,8 +87,8 @@ Movimento reduzido: nada entra animado, o arco já aparece desenhado, os stories
 - **Pilha de serviços** (`Servicos`): técnica do "Stacking Cards" do 21st.dev (fancycomponents) feita em CSS de rolagem (`view-timeline: --pilha`), sem Motion. O cartão preso precisa caber na tela: em tela baixa a foto achata e abaixo de 620 px de altura vira lista.
 - **Abas de casos** (`Resultados`): como o "Animated Tabs" do 21st.dev, com `role="tablist"` e setas do teclado.
 - **Comparador** (`Comparador`): `<input type="range">` invisível por cima das fotos, então funciona com dedo, mouse e setas do teclado.
-- **Stories** (`Stories`): as cinco fotos do post "Por trás do clareamento", com as barras do Instagram.
-- **Baralho** (`Chique`): como o "Swipe Deck" do 21st.dev; arrastar para o lado ou usar os botões; contador `1 / 5`. As cartas de trás escurecem por uma camada, nunca por transparência.
+- **Passo a passo** (`PassoAPasso`): quatro cartões pequenos do post "Por trás do clareamento", ligados por uma linha com a estrela dela que se desenha quando a aba abre.
+- **Baralho** (`Chique`): como o "Swipe Deck" do 21st.dev; arrastar para o lado ou usar os botões; passa sozinho a cada 3,2 s na tela (pausa com mouse em cima ou foco do teclado); setas sem caixa e pontos, sem números. As cartas de trás escurecem por uma camada, nunca por transparência.
 - **Foto que amplia** (`Foto`): `<dialog>` com Fechar, Esc e toque fora; devolve o foco.
 - **Chamada** (`Chamada`): vinho sólido, cantos de 14 px, 56 px de altura, sombra difusa tingida. O ícone do WhatsApp fica num círculo porcelana (o branco do dente); com mouse, o círculo se expande e enche o botão e o texto passa a vinho (como o "Expanding Arrow Button" do 21st.dev). O reflexo atravessa a cada 7 s. Nada de pílula, bisel ou filete dourado (recusado como "cassino").
 - **Ícones flutuantes** (`Flutuantes`): dente, gema, estrela, fio dental e arco, em traço fino e opacidade 0,13, nas bordas das seções claras; cada um sobe numa velocidade e gira de leve com a rolagem (`animation-timeline: view()`).
