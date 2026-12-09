@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { CAPITULOS, CHIQUE, CONTATO, ETAPAS_CLAREAMENTO, LINKS, SECOES, SERVICOS, foto } from './conteudo'
 
 const reduzido = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -277,20 +277,27 @@ function Comparador() {
   )
 }
 
-// o passo a passo do clareamento: cartões pequenos ligados por uma linha que se desenha quando a aba abre
+// o passo a passo do clareamento: cartões que se alternam dos dois lados de uma linha central; em cada etapa
+// a estrela da linha salta e solta faíscas quando o cartão chega (tudo pela rolagem, em CSS)
+const FAISCAS = [[-20, -16], [18, -20], [16, 16], [-14, 18]]
 function PassoAPasso() {
   return (
     <ol className="etapas">
       {ETAPAS_CLAREAMENTO.map((e, k) => (
-        <li key={e.id} style={{ '--k': k } as CSSProperties}>
-          <span className="etapa-no" aria-hidden="true"><Estrela /></span>
+        <li key={e.id} className={k % 2 ? 'dir' : 'esq'} style={{ '--k': k } as CSSProperties}>
           <article className="etapa-cartao">
-            <img src={foto(`${e.id}-540`)} width={540} height={675} alt={e.alt} loading="lazy" decoding="async" />
-            <div>
-              <h4>{e.nome}</h4>
-              <p>{e.texto}</p>
+            <div className="etapa-foto">
+              <img src={foto(`${e.id}-540`)} width={540} height={675} alt={e.alt} loading="lazy" decoding="async" />
             </div>
+            <h4>{e.nome}</h4>
+            <p>{e.texto}</p>
           </article>
+          <span className="etapa-no" aria-hidden="true">
+            <Estrela className="etapa-estrela" />
+            {FAISCAS.map(([x, y], f) => (
+              <i key={f} className="faisca" style={{ '--dx': `${x}px`, '--dy': `${y}px`, '--f': f } as CSSProperties}><Estrela /></i>
+            ))}
+          </span>
         </li>
       ))}
     </ol>
@@ -316,24 +323,15 @@ function CasoProtese() {
 
 const CASOS = [
   {
-    aba: 'Clareamento',
     titulo: 'Clareamento depois do aparelho',
     passos: ['Limpeza dental e remoção dos resíduos de cola dos bráquetes', 'Sessões de clareamento em consultório'],
     midia: <Comparador />,
     dica: 'Arraste para comparar o tom inicial e o final.',
   },
   {
-    aba: 'Prótese adesiva',
     titulo: 'Prótese adesiva até o implante',
     passos: ['Paciente jovem sem o canino (agenesia)', 'Prótese adesiva para sorrir sem receio até o implante definitivo, no ano que vem'],
     midia: <CasoProtese />,
-  },
-  {
-    aba: 'Passo a passo',
-    titulo: 'Por trás do clareamento',
-    passos: [] as string[],
-    midia: <PassoAPasso />,
-    dica: 'Cada etapa é planejada para dar segurança, conforto e um resultado natural.',
   },
 ]
 
@@ -364,6 +362,7 @@ const FLUTUANTES: Record<string, Icone[]> = {
   abertura: [['dente', '6%', '18%', 46, 90, 12], ['estrela', '88%', '10%', 26, 140, -30], ['gema', '4%', '78%', 34, 60, -14], ['fio', '84%', '97%', 54, 120, 8]],
   servicos: [['estrela', '90%', '4%', 30, 200, 40], ['dente', '-2%', '22%', 64, 160, -10], ['gema', '92%', '46%', 40, 240, 18], ['arco', '2%', '70%', 48, 180, 0], ['estrela', '86%', '88%', 22, 120, -25]],
   chique: [['gema', '6%', '10%', 38, 140, 20], ['estrela', '90%', '30%', 24, 180, -35], ['dente', '88%', '80%', 52, 120, 10]],
+  resultados: [['gema', '92%', '3%', 34, 160, 15], ['estrela', '3%', '30%', 22, 200, -20], ['dente', '90%', '55%', 48, 140, -8], ['estrela', '6%', '82%', 26, 180, 30]],
   historia: [['arco', '90%', '6%', 44, 160, 0], ['estrela', '4%', '34%', 22, 200, 30], ['dente', '92%', '58%', 50, 140, -12], ['fio', '2%', '86%', 56, 110, -6]],
   contato: [['estrela', '8%', '12%', 26, 120, 25], ['dente', '88%', '40%', 48, 90, -10], ['gema', '6%', '82%', 34, 140, 16]],
 }
@@ -377,47 +376,32 @@ const Flutuantes = ({ cena }: { cena: keyof typeof FLUTUANTES }) => (
   </div>
 )
 
-// casos reais em abas (técnica do "Animated Tabs" do 21st.dev: a marca desliza até a aba escolhida)
+// casos reais em sequência: clareamento, prótese adesiva e, depois, o passo a passo do clareamento
 function Resultados() {
-  const [ativa, setAtiva] = useState(0)
-  const abas = useRef<(HTMLButtonElement | null)[]>([])
-  const n = CASOS.length
-  const teclado = (e: KeyboardEvent) => {
-    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
-    if (!d) return
-    const k = (ativa + d + n) % n
-    setAtiva(k)
-    abas.current[k]?.focus()
-  }
-  const caso = CASOS[ativa]
   return (
-    <section id="resultados" className="secao resultados escura" aria-labelledby="titulo-res">
+    <section id="resultados" className="secao resultados" aria-labelledby="titulo-res">
       <Ceu />
+      <Flutuantes cena="resultados" />
       <div className="caixa">
         <Titulo id="titulo-res" texto="Cada sorriso tem suas particularidades, e cada resultado é único." />
-        <div className="abas" role="tablist" aria-label="Casos" style={{ '--aba': ativa, '--n': n } as CSSProperties} onKeyDown={teclado}>
-          <span className="abas-marca" aria-hidden="true" />
-          {CASOS.map((c, k) => (
-            <button
-              key={c.aba} ref={(el) => { abas.current[k] = el }} type="button" role="tab" id={`aba-${k}`}
-              aria-selected={k === ativa} aria-controls="painel-caso" tabIndex={k === ativa ? 0 : -1}
-              onClick={() => setAtiva(k)}
-            >
-              {c.aba}
-            </button>
-          ))}
-        </div>
-        <div key={ativa} id="painel-caso" className="painel" role="tabpanel" aria-labelledby={`aba-${ativa}`}>
-          <div className="painel-midia">{caso.midia}</div>
-          <div className="painel-texto">
-            <h3>{caso.titulo}</h3>
-            {caso.passos.length > 0 && (
+        {CASOS.map((c, k) => (
+          <article key={c.titulo} className={`caso revela ${k % 2 ? 'invertido' : ''}`} aria-labelledby={`caso-${k}`}>
+            <div className="caso-midia">{c.midia}</div>
+            <div className="caso-texto">
+              <h3 id={`caso-${k}`}>{c.titulo}</h3>
               <ol className="passos">
-                {caso.passos.map((p, k) => <li key={p} style={{ '--k': k } as CSSProperties}>{p}</li>)}
+                {c.passos.map((p) => <li key={p}>{p}</li>)}
               </ol>
-            )}
-            {caso.dica && <p className="dica">{caso.dica}</p>}
+              {c.dica && <p className="dica">{c.dica}</p>}
+            </div>
+          </article>
+        ))}
+        <div className="bastidores" aria-labelledby="titulo-bast">
+          <div className="bastidores-cabeca">
+            <h3 id="titulo-bast">Por trás do clareamento</h3>
+            <p>Cada etapa é planejada para dar segurança, conforto e um resultado natural.</p>
           </div>
+          <PassoAPasso />
         </div>
       </div>
     </section>

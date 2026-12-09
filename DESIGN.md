@@ -49,7 +49,7 @@ Uma ação principal: **Agendar avaliação** (WhatsApp). Na abertura e no conta
 1. **Abertura.** Ela de terninho vinho numa moldura em arco, com a linha do monograma concêntrica; o lema dela como título, quem é e o botão.
 2. **Faixa** (clara, areia). Os tratamentos correndo devagar, com a estrela dela.
 3. **Tratamentos.** Um cartão grande por serviço (o que é e o que inclui, nas palavras das legendas dela), que se empilham na rolagem.
-4. **Resultados** (escura, como os posts). Casos reais em três abas: clareamento para arrastar, prótese antes e depois, passo a passo em stories.
+4. **Resultados** (clara). Casos em sequência, sem abas: clareamento para arrastar, prótese antes e depois e, por fim, "Por trás do clareamento" em zigue-zague.
 5. **Coisas que eu acho chique** (areia). As frases dela, cada uma com a foto do slide, num baralho que se arrasta com o dedo.
 6. **Por trás do jaleco.** A história em capítulos num caminho curvo; termina nela de jaleco.
 7. **Contato.** Foto dela no consultório em arco, título, botão, Instagram, e-mail e cidade.
@@ -67,17 +67,17 @@ Tokens: `--dur-toque: 100ms`, `--dur-hover: 180ms`, `--dur-entrada: 500ms`, `--d
 | Ícones de traço fino sobem em velocidades diferentes e giram de leve | Bordas das seções claras | Profundidade e o tema dela sem competir com o texto | Ação secundária |
 | Faixa dos tratamentos corre a 38 s por volta e para no hover | Depois da abertura | Mostrar tudo o que ela faz antes da rolagem | Ação secundária |
 | Cartão de serviço fica preso no topo e encolhe 3,5% enquanto o próximo sobe; a foto se aproxima ao entrar | Tratamentos | Um serviço por vez, com o anterior ainda à vista | Sobreposição de ações; profundidade |
-| Marca dourada desliza até a aba; o caso entra subindo e os passos aparecem em sequência | Resultados | Trocar de caso sem perder o lugar | Continuidade; tempo |
+| Cartões chegam dos lados com balanço; a estrela da linha salta e solta faíscas; brilho atravessa as fotos | Passo a passo | Ler as etapas na ordem, com o brilho que combina com ela | Exagero; ação secundária |
 | O véu sai da metade "Depois" da prótese | Resultados | Ler o antes primeiro, depois a mudança | Antecipação |
 | Título, frase e botão sobem 14 px, 80 ms entre eles | Abertura | Ler em meio segundo | Tempo; entrada e saída suaves |
 | A luz passeia uma vez pelo sorriso e para; depois a pessoa arrasta | Antes e depois | Mostrar que dá para arrastar sem escrever instrução | Antecipação |
-| A linha se desenha de cima para baixo e os cartões entram um a um, 140 ms entre eles | Passo a passo do clareamento | Ler as etapas na ordem, ligadas | Continuidade; tempo |
+| A linha central se desenha com a rolagem | Passo a passo do clareamento | Ligar as etapas | Continuidade |
 | Estrelas de quatro pontas piscam devagar | Fundo das seções escuras | Elemento dos posts dela, nunca linha solta | Ação secundária |
 | Caminho curvo se revela com a rolagem; a estrela de cada capítulo acende ao entrar | História | Contar a trajetória na ordem | Continuidade; arcos |
 | Carta segue o dedo e gira levemente; passa de 70 px e voa opaca para o lado do gesto; reaparece no fundo do monte só com um fade | Coisas que eu acho chique | Passar como num app, sem uma carta transparecer na outra | Arcos; continuidade |
 | Reflexo atravessa o botão a cada 7 s; botão afunda 2% ao toque | Chamada | Retorno do toque | Comprimir e esticar |
 
-Movimento reduzido: nada entra animado, o arco já aparece desenhado, os stories não avançam sozinhos e o baralho troca sem deslizar.
+Movimento reduzido: nada entra animado, o arco já aparece desenhado, o baralho não passa sozinho e troca sem deslizar, e o passo a passo aparece pronto, sem faíscas.
 
 ## Componentes
 
@@ -85,9 +85,8 @@ Movimento reduzido: nada entra animado, o arco já aparece desenhado, os stories
 - **Cartão de serviço**: título e frase juntos; "o que inclui" num bloco de fundo levemente diferente, itens separados por linha fina; a ação por último. O número do serviço fica num selo no canto da foto, nunca como rótulo acima do título.
 - **Chamada flutuante** (celular): curta e centralizada, aparece depois da abertura e some no contato.
 - **Pilha de serviços** (`Servicos`): técnica do "Stacking Cards" do 21st.dev (fancycomponents) feita em CSS de rolagem (`view-timeline: --pilha`), sem Motion. O cartão preso precisa caber na tela: em tela baixa a foto achata e abaixo de 620 px de altura vira lista.
-- **Abas de casos** (`Resultados`): como o "Animated Tabs" do 21st.dev, com `role="tablist"` e setas do teclado.
 - **Comparador** (`Comparador`): `<input type="range">` invisível por cima das fotos, então funciona com dedo, mouse e setas do teclado.
-- **Passo a passo** (`PassoAPasso`): quatro cartões pequenos do post "Por trás do clareamento", ligados por uma linha com a estrela dela que se desenha quando a aba abre.
+- **Passo a passo** (`PassoAPasso`): quatro cartões do post "Por trás do clareamento" alternando dos dois lados de uma linha central; a linha se desenha na rolagem, o cartão chega do seu lado com balanço, a estrela salta e solta faíscas, e um brilho atravessa cada foto de tempos em tempos.
 - **Baralho** (`Chique`): como o "Swipe Deck" do 21st.dev; arrastar para o lado ou usar os botões; passa sozinho a cada 3,2 s na tela (pausa com mouse em cima ou foco do teclado); setas sem caixa e pontos, sem números. As cartas de trás escurecem por uma camada, nunca por transparência.
 - **Foto que amplia** (`Foto`): `<dialog>` com Fechar, Esc e toque fora; devolve o foco.
 - **Chamada** (`Chamada`): vinho sólido, cantos de 14 px, 56 px de altura, sombra difusa tingida. O ícone do WhatsApp fica num círculo porcelana (o branco do dente); com mouse, o círculo se expande e enche o botão e o texto passa a vinho (como o "Expanding Arrow Button" do 21st.dev). O reflexo atravessa a cada 7 s. Nada de pílula, bisel ou filete dourado (recusado como "cassino").
