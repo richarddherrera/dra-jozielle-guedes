@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { CAPITULOS, CHIQUE, CONTATO, ETAPAS_CLAREAMENTO, LINKS, SECOES, SERVICOS, foto } from './conteudo'
+import { LOGO_ARCOS, LOGO_JG, LOGO_MASCARA, LOGO_VIEWBOX } from './logo'
 
 const reduzido = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const externo = { target: '_blank', rel: 'noopener noreferrer' } as const
@@ -50,13 +51,18 @@ function Titulo({ id, texto, className = '' }: { id: string; texto: string; clas
 }
 
 // Monograma JG: o arco fino que sobe pela esquerda e contorna as letras, o ponto e o J e o G sobrepostos (como no logo dela)
+// a logo dela, vetorizada do Instagram (src/logo.ts). Com "anima", os arcos se desenham por uma máscara
+// que corre pela linha central de cada um e o JG aparece em seguida.
 function Monograma({ className = '', anima = false }: { className?: string; anima?: boolean }) {
   return (
-    <svg className={`monograma ${className}`} viewBox="0 0 60 76" role="img" aria-label="Monograma JG">
-      <path className={`arco ${anima ? 'desenha' : ''}`} pathLength={1} d="M9 74V31a21 21 0 0 1 42 0v15" />
-      <circle cx="17.5" cy="36" r="1.6" fill="currentColor" />
-      <text x="19" y="52" fontSize="33">J</text>
-      <text x="26.5" y="50" fontSize="31">G</text>
+    <svg className={`monograma ${className}`} viewBox={LOGO_VIEWBOX} role="img" aria-label="Monograma JG">
+      {anima && (
+        <mask id="logo-mascara" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="2400">
+          {LOGO_MASCARA.map((d) => <path key={d} className="desenha" pathLength={1} d={d} />)}
+        </mask>
+      )}
+      <path d={LOGO_ARCOS} fillRule="evenodd" mask={anima ? 'url(#logo-mascara)' : undefined} />
+      <path d={LOGO_JG} fillRule="evenodd" className={anima ? 'logo-jg' : undefined} />
     </svg>
   )
 }

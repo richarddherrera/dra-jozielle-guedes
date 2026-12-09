@@ -142,8 +142,11 @@ strong { font-weight: 550; }
 
 /* ===== monograma JG ===== */
 .monograma { display: block; overflow: visible; }
-.monograma text { font-family: var(--serifa); fill: currentColor; }
-.monograma .arco { fill: none; stroke: var(--traco); stroke-width: 1.6; stroke-linecap: round; }
+.monograma { fill: currentColor; height: auto; }
+/* a máscara é um traço largo que cobre o arco; quando ela se desenha, o arco aparece junto */
+.monograma mask path { fill: none; stroke: #fff; stroke-width: 120; }
+.logo-jg { animation: logo-jg 700ms var(--ease-saida) 0.9s both; }
+@keyframes logo-jg { from { opacity: 0; } }
 .desenha { stroke-dasharray: 1; stroke-dashoffset: 1; animation: desenhar 1.4s var(--ease-ida-volta) 0.2s forwards; }
 @keyframes desenhar { to { stroke-dashoffset: 0; } }
 
@@ -161,7 +164,7 @@ strong { font-weight: 550; }
 }
 .cabecalho .caixa { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
 .marca { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
-.marca .monograma { width: 2.1rem; height: 2.6rem; color: var(--cacau); }
+.marca .monograma { width: 1.75rem; color: var(--cacau); }
 .marca span { font: 400 1.2rem/1.05 var(--serifa); }
 .marca small { display: block; font: 450 0.74rem/1.3 var(--sans); letter-spacing: 0.06em; color: var(--apoio); }
 .menu { display: none; align-items: center; gap: 1.75rem; }
@@ -511,7 +514,7 @@ strong { font-weight: 550; }
 .rodape { padding-block: 3.5rem calc(3rem + env(safe-area-inset-bottom)); position: relative; overflow: clip; }
 .rodape .caixa { display: grid; gap: 2.25rem; }
 .rodape-topo { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: flex-end; }
-.rodape .monograma { width: 4.5rem; height: 5.6rem; color: var(--porcelana); }
+.rodape .monograma { width: 3.6rem; color: var(--porcelana); }
 .rodape nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 .rodape nav a { text-decoration: none; padding-block: 0.4rem; font-size: var(--text-apoio); }
 .rodape nav a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
